@@ -1856,9 +1856,43 @@ function forumFeedItems(){
   }));
 }
 
+/* Guesses which of the app's languages a post is written in, from the letters in its text.
+   Arabic and Urdu share a script, so letters only Urdu uses (ٹ ڈ ڑ ں ھ ہ ی ک گ ے) tell them
+   apart. Returns null when there are no letters to go by (an empty or "—" description). */
+const URDU_ONLY_LETTERS = /[\u0679\u0688\u0691\u06BA\u06BE\u06C1\u06C3\u06CC\u06A9\u06AF\u06D2\u06D3]/g;
+function detectTextLang(text){
+  const s = String(text || '');
+  const counts = {
+    arabicScript: (s.match(/[\u0600-\u06FF]/g) || []).length,
+    hi: (s.match(/[\u0900-\u097F]/g) || []).length,
+    bn: (s.match(/[\u0980-\u09FF]/g) || []).length,
+    en: (s.match(/[A-Za-z]/g) || []).length,
+  };
+  const [top, n] = Object.entries(counts).sort((a,b)=> b[1]-a[1])[0];
+  if(!n) return null;
+  if(top !== 'arabicScript') return top;
+  const urdu = (s.match(URDU_ONLY_LETTERS) || []).length;
+  return urdu >= Math.max(1, n * 0.03) ? 'ur' : 'ar';
+}
+function postLang(l){
+  return detectTextLang(l.desc) || detectTextLang(l.by);
+}
+/* Feed order: posts in the language the visitor reads the site in come first, then English,
+   then the rest. Inside each group the order stays as it was (newest first). Posts with no
+   text to judge sit with English, since anyone can look at a room photo. */
+function sortByReaderLang(items){
+  const rank = l => {
+    const lang = postLang(l);
+    if(lang === state.lang) return 0;
+    if(lang === 'en' || lang === null) return 1;
+    return 2;
+  };
+  return items.map((l,i)=>({l, i, r: rank(l)})).sort((a,b)=> a.r - b.r || a.i - b.i).map(x=> x.l);
+}
+
 function filterListings(){
   const f = state.filters;
-  const pool = listings.concat(forumFeedItems());
+  const pool = sortByReaderLang(listings.concat(forumFeedItems()));
   return pool.filter(l=>{
     const type = l.postType || 'housing';
     if(f.postType!=='all' && type!==f.postType) return false;
