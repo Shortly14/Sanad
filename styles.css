@@ -1027,7 +1027,7 @@
   html[data-theme="light"] nav.tabbar button[data-tab]{color:var(--ink-faint);}
   html[data-theme="light"] nav.tabbar button[data-tab] svg{stroke:var(--ink-faint);}
   html[data-theme="light"] .lang-select--floating{
-    background:rgba(255,255,255,0.86);border-color:var(--line);color:var(--ink);
+    background:rgba(255,255,255,0.92);border-color:var(--line);color:var(--ink);
   }
   /* The header stays dark green, but the tagline also picks up the generic .tag
      pill, whose light-theme tint made it pale text on a pale pill. */
@@ -1047,19 +1047,20 @@
   /* ---- Feed: caption moves into a white card, so the dark scrim goes away ---- */
   html[data-theme="light"] .feed-card + .feed-card,
   html[data-theme="light"] .feed-card-wrap + .feed-card-wrap{border-top:1px solid var(--line);}
-  html[data-theme="light"] .feed-scrim{
-    background:linear-gradient(180deg, rgba(246,244,234,0) 40%, rgba(246,244,234,0.55) 100%);
-  }
+  /* No wash over the photo: the card brings its own background, so the room stays clear. */
+  html[data-theme="light"] .feed-scrim{background:none;}
   html[data-theme="light"] .feed-content{
     color:var(--ink);
-    background:var(--card);
-    border:1px solid var(--card-line);
+    /* Frosted, so the photo still shows through the card. */
+    background:rgba(255,255,255,0.92);
+    -webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);
+    border:1px solid rgba(255,255,255,0.6);
     border-radius:var(--radius-lg);
     box-shadow:var(--shadow);
     margin:0 12px 30px; /* the bottom margin clears the + button that rises out of the tab bar */
     margin-inline-end:66px; /* the card stops before the buttons instead of running under them */
     width:auto;
-    padding:11px 13px 12px;
+    padding:9px 12px 10px;
   }
   html[data-theme="light"] .handle-name,
   html[data-theme="light"] .feed-content h3,
@@ -1109,7 +1110,8 @@
   html[data-theme="light"] .feed-rail .wa{background:#128C4A;color:#fff;}
   html[data-theme="light"] .feed-rail .ans{background:var(--green);color:#fff;}
   html[data-theme="light"] .feed-rail .sh{background:#fff;color:var(--ink);}
-  html[data-theme="light"] .feed-rail .lbl{color:var(--ink-soft);}
+  /* Labels sit on the photo, so they need to read on any colour. */
+  html[data-theme="light"] .feed-rail .lbl{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,0.6);}
   html[data-theme="light"] .feed-heart-burst svg{
     fill:var(--feed-pink);filter:drop-shadow(0 4px 18px rgba(31,42,36,0.25));
   }
@@ -1195,7 +1197,7 @@
     -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   }
   html[data-theme="light"] .theme-toggle--floating{
-    background:rgba(255,255,255,0.86);border:1px solid var(--line);color:var(--ink);
+    background:rgba(255,255,255,0.92);border:1px solid var(--line);color:var(--ink);
   }
 
   /* The chips and filter button float over the feed as dark glass; in light they
