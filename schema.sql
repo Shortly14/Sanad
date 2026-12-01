@@ -849,6 +849,23 @@ grant execute on function delete_buddy(text) to anon, authenticated;
 --     per signed-in user.
 -- ============================================================
 
+-- Comments on feed posts (rooms, tips and videos). Created here, before the
+-- rate-limit triggers below, because those triggers are installed on it too.
+-- Writes go through create_listing_comment / delete_listing_comment (section 16).
+create table if not exists listing_comments (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz default now(),
+  listing_id uuid not null references housing_listings(id) on delete cascade,
+  user_id uuid references app_users(id) on delete cascade,
+  body text not null
+);
+create index if not exists idx_listing_comments_listing on listing_comments(listing_id, created_at);
+alter table listing_comments enable row level security;
+drop policy if exists "public read" on listing_comments;
+create policy "public read" on listing_comments for select using (true);
+grant select on listing_comments to anon, authenticated;
+revoke insert, update, delete, truncate on listing_comments from anon, authenticated;
+
 create table if not exists rate_limit_events (
   id bigserial primary key,
   at timestamptz default now(),
@@ -901,6 +918,7 @@ begin
     when 'buddies' then perform sanad_rate_limit('buddy', new.user_id::text, 3, interval '1 day');
     when 'share_links' then perform sanad_rate_limit('share_link', new.user_id::text, 20, interval '1 hour');
     when 'share_clicks' then perform sanad_rate_limit('share_click', v_ip, 60, interval '1 hour');
+    when 'listing_comments' then perform sanad_rate_limit('comment', new.user_id::text, 30, interval '1 hour');
   end case;
   return new;
 end;
@@ -910,7 +928,7 @@ revoke execute on function sanad_rate_limit_trigger() from public, anon, authent
 do $$
 declare
   t text;
-  tables text[] := array['app_users','housing_listings','forum_posts','forum_replies','buddies','share_links','share_clicks'];
+  tables text[] := array['app_users','housing_listings','forum_posts','forum_replies','buddies','share_links','share_clicks','listing_comments'];
 begin
   foreach t in array tables loop
     execute format('drop trigger if exists sanad_rate_limit on public.%I', t);
@@ -1174,3 +1192,51 @@ grant execute on function verify_email_code(text, text, text) to anon, authentic
 grant execute on function session_status(text) to anon, authenticated;
 grant execute on function set_my_name(text, text) to anon, authenticated;
 grant execute on function sign_out(text) to anon, authenticated;
+
+-- ============================================================
+-- 16. Comments on feed posts. Anyone can read them; posting needs a
+--     verified sign-in. A comment can be deleted by whoever wrote it
+--     or by the owner of the post it is on.
+-- ============================================================
+
+create or replace function create_listing_comment(p_session_token text, p_listing_id uuid, p_body text)
+returns uuid
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare v_user record; v_id uuid;
+begin
+  select * into v_user from sanad_session_user(p_session_token);
+  if length(trim(coalesce(p_body, ''))) = 0 then raise exception 'Comment is empty'; end if;
+  if length(p_body) > 1000 then raise exception 'Text is too long'; end if;
+  if not exists (select 1 from housing_listings where housing_listings.id = p_listing_id) then
+    raise exception 'That post no longer exists';
+  end if;
+
+  insert into listing_comments (listing_id, user_id, body)
+  values (p_listing_id, v_user.id, trim(p_body))
+  returning listing_comments.id into v_id;
+  return v_id;
+end;
+$$;
+
+create or replace function delete_listing_comment(p_session_token text, p_comment_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare v_user record;
+begin
+  select * into v_user from sanad_session_user(p_session_token);
+  delete from listing_comments c
+  where c.id = p_comment_id
+    and (c.user_id = v_user.id
+         or exists (select 1 from housing_listings l where l.id = c.listing_id and l.poster_user_id = v_user.id));
+  if not found then raise exception 'You can only delete your own comments'; end if;
+end;
+$$;
+
+grant execute on function create_listing_comment(text, uuid, text) to anon, authenticated;
+grant execute on function delete_listing_comment(text, uuid) to anon, authenticated;

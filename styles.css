@@ -651,14 +651,15 @@
   .feed-gallery-nav:disabled{opacity:.3;cursor:default;}
   /* Arrows only where there's a mouse; phones swipe. */
   @media (hover:hover) and (pointer:fine){ .feed-gallery-nav{display:inline-flex;} }
-  .feed-mute{
-    /* Sits on top of the action rail: the top of the screen belongs to the language pill and chips. */
-    position:absolute;inset-inline-end:12px;bottom:calc(28px + 4 * 56px + 3 * 10px + 18px);
-    width:40px;height:40px;border-radius:50%;z-index:3;
+  /* The mute button is the first item of the action rail, so it always sits above the rail
+     however many buttons the post has (the top of the screen belongs to the language pill and chips). */
+  .feed-mute-wrap{margin-bottom:4px;}
+  .feed-rail .feed-mute{
+    width:40px;height:40px;border-radius:50%;
     background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.25);
     display:flex;align-items:center;justify-content:center;color:#fff;
   }
-  .feed-mute svg{width:18px;height:18px;}
+  .feed-rail .feed-mute svg{width:18px;height:18px;}
   /* ---- Action rail: like · WhatsApp · save · share (the poster's avatar is in the card) ---- */
   .feed-rail{
     position:absolute;inset-inline-end:10px;bottom:28px;display:flex;flex-direction:column;gap:10px;align-items:center;z-index:3;
@@ -709,8 +710,7 @@
   .feed-handle .handle-name{max-width:14ch;overflow:hidden;text-overflow:ellipsis;}
   /* One tap on the photo hides the card and the buttons; the next tap brings them back. */
   .feed-card--clean .feed-content,
-  .feed-card--clean .feed-rail,
-  .feed-card--clean .feed-mute{opacity:0;pointer-events:none;}
+  .feed-card--clean .feed-rail{opacity:0;pointer-events:none;}
   .feed-card--clean .feed-scrim{opacity:0;}
   .feed-scrim{transition:opacity .2s ease;}
   .feed-handle-link{
@@ -1073,7 +1073,7 @@
   html[data-theme="light"] .feed-avatar-sm{
     background:linear-gradient(145deg, #2E8A76, var(--green));color:#fff;
   }
-  html[data-theme="light"] .feed-mute{
+  html[data-theme="light"] .feed-rail .feed-mute{
     background:rgba(255,255,255,0.9);border:1px solid var(--line);color:var(--ink);
   }
 
@@ -1435,3 +1435,70 @@
   html[data-lang="ur"] .welcome-q,
   html[data-lang="ur"] .welcome-option-text strong,
   html[data-lang="ur"] .work-entry-text strong{line-height:1.8;}
+
+  /* ---- Feed top bar: chips get the full width; no duplicate controls on wide screens ---- */
+  @media (max-width:759px){
+    /* The chip row used to stop 68px short of the edge, so "Tips" was cut off on phones. */
+    body.feed-mode #view-housing .explore-chip-bar--cats{padding-inline-end:14px;}
+  }
+  @media (min-width:760px){
+    /* The header already has the language menu and the light/dark button. */
+    #view-housing .explore-chip-bar .lang-select--floating,
+    #view-housing .explore-chip-bar .theme-toggle--floating{display:none;}
+    #view-housing .explore-chip-bar:not(.explore-chip-bar--cats):not(:has(.work-pill:not([hidden]))){display:none;}
+  }
+  /* The sheet title and Reset were hidden on wide screens; the "Show results"
+     button now stays in reach at the bottom however long the sheet is. */
+  .filter-sheet .filter-sheet-head{
+    display:flex;position:relative;align-items:center;justify-content:space-between;
+    gap:10px;padding:16px 0 14px;
+  }
+  .filter-sheet .filter-sheet-head h3{margin:0;font-size:16px;color:var(--sheet-ink);}
+  .filter-sheet .filter-reset{
+    border:none;background:none;padding:4px 2px;flex:none;cursor:pointer;
+    font-size:12.5px;font-weight:700;color:var(--green);font-family:var(--font-display);
+  }
+  /* The button sits on a full-width strip of sheet colour, and the shadow fills the sheet's
+     bottom padding, so options scrolling past never show around or below it. */
+  .filter-sheet .filter-apply-bar{
+    position:sticky;bottom:0;z-index:1;margin:6px -18px 0;padding:10px 18px 0;background:var(--sheet-bg);
+    box-shadow:0 calc(18px + env(safe-area-inset-bottom)) 0 var(--sheet-bg);
+  }
+  .filter-sheet .filter-apply-bar .filter-apply{width:100%;margin-top:0;}
+
+  /* ---- Comments sheet ---- */
+  .feed-rail .cm{background:rgba(255,255,255,0.16);}
+  html[data-theme="light"] .feed-rail .cm{background:#fff;color:var(--ink);}
+  .comments-bar{display:flex;flex-direction:column;}
+  .comments-list{display:flex;flex-direction:column;gap:12px;min-height:90px;padding-bottom:6px;}
+  .comments-list .hint{color:var(--sheet-ink-soft);font-size:13px;text-align:center;margin:24px 0;}
+  .comments-loading{height:60px;border-radius:14px;background:linear-gradient(90deg,var(--sheet-line),transparent,var(--sheet-line));opacity:.5;}
+  .comment{display:flex;gap:10px;align-items:flex-start;}
+  .comment-avatar{
+    flex:none;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:var(--green);color:#fff;font-weight:700;font-size:13px;
+  }
+  .comment-body{flex:1;min-width:0;}
+  .comment-by{border:none;background:none;padding:0;font-family:var(--font-display);font-weight:700;font-size:13px;color:var(--sheet-ink);cursor:pointer;}
+  .comment-body p{margin:2px 0 0;font-size:14px;line-height:1.55;color:var(--sheet-ink);overflow-wrap:anywhere;}
+  /* dir="auto" keeps each comment's punctuation right; the text still lines up with the page. */
+  html[dir="rtl"] .comment-body p{text-align:right;}
+  html[dir="ltr"] .comment-body p{text-align:left;}
+  .comment .reply-delete{margin-inline-start:0;background:#fff;border-color:var(--sheet-line);color:var(--sheet-ink-soft);}
+  .comment .reply-delete:hover{border-color:var(--feed-pink);color:var(--feed-pink);}
+  .comments-error{margin:8px 0 0;font-size:12.5px;color:#B3261E;}
+  .comments-compose{
+    position:sticky;bottom:0;display:flex;gap:8px;padding:12px 0 4px;margin-top:8px;background:var(--sheet-bg);
+    box-shadow:0 calc(18px + env(safe-area-inset-bottom)) 0 var(--sheet-bg);
+  }
+  .comments-compose[hidden], .comments-signin[hidden]{display:none;}
+  .comments-compose input{
+    flex:1;min-width:0;border:1px solid var(--sheet-line);background:#fff;border-radius:999px;
+    padding:10px 14px;font-size:16px;color:var(--sheet-ink);font-family:var(--font-body);
+  }
+  .comments-compose button{flex:none;border:none;background:var(--green);color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700;}
+  .comments-compose button:disabled{opacity:.6;}
+  .comments-signin{
+    margin-top:10px;border:1px solid var(--green);background:transparent;color:var(--green);
+    border-radius:999px;padding:11px;font-weight:700;font-size:14px;font-family:var(--font-display);
+  }
