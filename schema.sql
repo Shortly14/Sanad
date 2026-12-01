@@ -410,6 +410,17 @@ update housing_listings set post_type = 'housing' where post_type is null;
 
 alter table housing_listings alter column post_type set not null;
 
+-- Tips and inquiries have no city, rent or room details. Databases first made
+-- by hand in the dashboard may still have these as required, which makes every
+-- tip fail with "null value in column city". Only relaxes the rule; no data changes.
+alter table housing_listings
+  alter column city drop not null,
+  alter column rent drop not null,
+  alter column room_type drop not null,
+  alter column gender_pref drop not null,
+  alter column nationality_pref drop not null,
+  alter column whatsapp drop not null;
+
 do $$
 begin
   alter table housing_listings add constraint housing_listings_post_type_check
