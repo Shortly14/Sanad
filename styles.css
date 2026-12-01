@@ -1077,6 +1077,23 @@
     background:rgba(255,255,255,0.9);border:1px solid var(--line);color:var(--ink);
   }
 
+  /* Room photos and videos: the caption sits straight on the photo, as in the dark theme,
+     with no card behind it. Text-only posts keep the card above. */
+  html[data-theme="light"] .feed-card:has(.feed-slide) .feed-scrim{
+    background:linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.7) 100%);
+  }
+  html[data-theme="light"] .feed-card:has(.feed-slide) .feed-content{
+    color:#fff;background:none;border:0;border-radius:0;box-shadow:none;
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+    margin:0;width:100%;
+    padding:12px 16px 30px;padding-inline-end:68px;
+  }
+  html[data-theme="light"] .feed-card:has(.feed-slide) :is(.feed-content h3, .handle-name, .feed-desc){
+    text-shadow:0 1px 3px rgba(0,0,0,0.45);
+  }
+  html[data-theme="light"] .feed-card:has(.feed-slide) :is(.feed-content h3, .handle-name){color:#fff;}
+  html[data-theme="light"] .feed-card:has(.feed-slide) .feed-desc{color:rgba(255,255,255,0.86);}
+
   /* Placeholder art: the same shapes, warmed to paper tones. */
   html[data-theme="light"] .feed-placeholder{
     background:
