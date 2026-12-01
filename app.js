@@ -93,6 +93,8 @@ en: {
   lblBudget:"Budget per month", lblNatShort:"Nationality", lblGenderShort:"Gender",
   noListingsTitle:"No rooms match these filters", noListingsSub:"Try a wider budget, or clear a filter or two.",
   likeLabel:"Like", saveLabel:"Save",
+  commentsTitle:"Comments", commentPh:"Write a comment...", commentSend:"Send", noCommentsYet:"No comments yet. Be the first!", commentSignInHint:"Sign in to comment.", commentFailed:"Couldn't post your comment. Check your connection and try again.", commentsLoadFailed:"Couldn't load the comments. Check your connection.", closeLabel:"Close",
+  muteLabel:"Sound on/off",
   deleteLabel:"Delete", deleteConfirm:"Delete this for good? This can't be undone.", deleteFailed:"Couldn't delete this. Check your connection, or sign out and sign in again, then try once more.", removeBuddyProfile:"Remove my buddy profile",
   statMyListings:"Listings", statMyQuestions:"Questions", statMyClicks:"Link clicks",
   tabMyPosts:"Posts", tabLiked:"Liked", memberSince:"Member since", memberFallback:"Member",
@@ -204,6 +206,8 @@ ar: {
   lblBudget:"الميزانية بالشهر", lblNatShort:"الجنسية", lblGenderShort:"الجنس",
   noListingsTitle:"لا توجد غرف مطابقة لهذه الفلاتر", noListingsSub:"جرّب ميزانية أوسع أو أزل فلتراً أو اثنين.",
   likeLabel:"إعجاب", saveLabel:"احفظ",
+  commentsTitle:"التعليقات", commentPh:"اكتب تعليقًا...", commentSend:"إرسال", noCommentsYet:"لا توجد تعليقات بعد. كن أول من يعلّق!", commentSignInHint:"سجّل الدخول لتعلّق.", commentFailed:"تعذّر نشر تعليقك. تحقّق من اتصالك وحاول مرة أخرى.", commentsLoadFailed:"تعذّر تحميل التعليقات. تحقّق من اتصالك.", closeLabel:"إغلاق",
+  muteLabel:"تشغيل/كتم الصوت",
   deleteLabel:"حذف", deleteConfirm:"هل تريد حذف هذا نهائيًا؟ لا يمكن التراجع عن ذلك.", deleteFailed:"تعذّر الحذف. تحقّق من اتصالك، أو سجّل الخروج ثم سجّل الدخول من جديد، وحاول مرة أخرى.", removeBuddyProfile:"إزالة ملفي كرفيق",
   statMyListings:"الإعلانات", statMyQuestions:"الأسئلة", statMyClicks:"نقرات الروابط",
   tabMyPosts:"إعلاناتي", tabLiked:"أعجبني", memberSince:"عضو منذ", memberFallback:"عضو",
@@ -315,6 +319,8 @@ ur: {
   lblBudget:"ماہانہ بجٹ", lblNatShort:"قومیت", lblGenderShort:"صنف",
   noListingsTitle:"ان فلٹرز سے کوئی کمرہ نہیں ملا", noListingsSub:"بجٹ بڑھائیں یا ایک دو فلٹر ہٹا دیں۔",
   likeLabel:"پسند", saveLabel:"محفوظ کریں",
+  commentsTitle:"تبصرے", commentPh:"تبصرہ لکھیں...", commentSend:"بھیجیں", noCommentsYet:"ابھی تک کوئی تبصرہ نہیں۔ پہلا تبصرہ آپ کریں!", commentSignInHint:"تبصرہ کرنے کے لیے سائن اِن کریں۔", commentFailed:"آپ کا تبصرہ شائع نہیں ہو سکا۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔", commentsLoadFailed:"تبصرے لوڈ نہیں ہو سکے۔ اپنا کنکشن چیک کریں۔", closeLabel:"بند کریں",
+  muteLabel:"آواز آن/بند",
   deleteLabel:"حذف کریں", deleteConfirm:"کیا اسے ہمیشہ کے لیے حذف کر دیں؟ یہ واپس نہیں ہو سکتا۔", deleteFailed:"حذف نہیں ہو سکا۔ اپنا کنکشن چیک کریں، یا سائن آؤٹ کر کے دوبارہ سائن اِن کریں، پھر ایک بار اور کوشش کریں۔", removeBuddyProfile:"میری ساتھی پروفائل ہٹائیں",
   statMyListings:"لسٹنگز", statMyQuestions:"سوالات", statMyClicks:"لنک کلکس",
   tabMyPosts:"پوسٹس", tabLiked:"پسندیدہ", memberSince:"رکن بننے کی تاریخ", memberFallback:"رکن",
@@ -426,6 +432,8 @@ hi: {
   lblBudget:"महीने का बजट", lblNatShort:"राष्ट्रीयता", lblGenderShort:"किसके लिए",
   noListingsTitle:"इन फ़िल्टर से कोई कमरा नहीं मिला", noListingsSub:"बजट बढ़ाकर देखें, या एक-दो फ़िल्टर हटा दें।",
   likeLabel:"पसंद", saveLabel:"सेव",
+  commentsTitle:"टिप्पणियाँ", commentPh:"टिप्पणी लिखें...", commentSend:"भेजें", noCommentsYet:"अभी कोई टिप्पणी नहीं। पहली टिप्पणी आप करें!", commentSignInHint:"टिप्पणी करने के लिए साइन इन करें।", commentFailed:"आपकी टिप्पणी पोस्ट नहीं हो सकी। अपना कनेक्शन जाँचें और फिर कोशिश करें।", commentsLoadFailed:"टिप्पणियाँ लोड नहीं हो सकीं। अपना कनेक्शन जाँचें।", closeLabel:"बंद करें",
+  muteLabel:"आवाज़ चालू/बंद",
   deleteLabel:"हटाएँ", deleteConfirm:"इसे हमेशा के लिए हटा दें? यह वापस नहीं होगा।", deleteFailed:"इसे हटाया नहीं जा सका। अपना कनेक्शन जाँचें, या साइन आउट करके फिर साइन इन करें, फिर एक बार और कोशिश करें।", removeBuddyProfile:"मेरी साथी प्रोफ़ाइल हटाएँ",
   statMyListings:"विज्ञापन", statMyQuestions:"सवाल", statMyClicks:"लिंक क्लिक",
   tabMyPosts:"पोस्ट", tabLiked:"पसंद किए", memberSince:"सदस्यता की शुरुआत", memberFallback:"सदस्य",
@@ -540,6 +548,8 @@ bn: {
   lblBudget:"মাসিক বাজেট", lblNatShort:"জাতীয়তা", lblGenderShort:"কার জন্য",
   noListingsTitle:"এই ফিল্টারে কোনো রুম পাওয়া যায়নি", noListingsSub:"বাজেট বাড়িয়ে দেখুন, অথবা এক-দুটি ফিল্টার সরিয়ে দিন।",
   likeLabel:"পছন্দ", saveLabel:"সেভ",
+  commentsTitle:"মন্তব্য", commentPh:"একটি মন্তব্য লিখুন...", commentSend:"পাঠান", noCommentsYet:"এখনো কোনো মন্তব্য নেই। প্রথম মন্তব্যটি আপনিই করুন!", commentSignInHint:"মন্তব্য করতে সাইন ইন করুন।", commentFailed:"আপনার মন্তব্য পোস্ট করা যায়নি। সংযোগ দেখে আবার চেষ্টা করুন।", commentsLoadFailed:"মন্তব্য লোড করা যায়নি। আপনার সংযোগ দেখুন।", closeLabel:"বন্ধ করুন",
+  muteLabel:"শব্দ চালু/বন্ধ",
   deleteLabel:"মুছুন", deleteConfirm:"এটি চিরতরে মুছে ফেলবেন? এটি আর ফেরানো যাবে না।", deleteFailed:"এটি মোছা যায়নি। আপনার সংযোগ দেখুন, অথবা সাইন আউট করে আবার সাইন ইন করুন, তারপর আরেকবার চেষ্টা করুন।", removeBuddyProfile:"আমার সাথী প্রোফাইল সরান",
   statMyListings:"বিজ্ঞাপন", statMyQuestions:"প্রশ্ন", statMyClicks:"লিংক ক্লিক",
   tabMyPosts:"পোস্ট", tabLiked:"পছন্দের", memberSince:"সদস্যপদ শুরু", memberFallback:"সদস্য",
@@ -1792,10 +1802,16 @@ function populateComposerCities(){
 async function fetchAndRenderListings(){
   if (!SUPABASE_CONFIGURED) { renderListings(); return; }
   try {
-    const { data, error } = await supabaseClient
+    let { data, error } = await supabaseClient
       .from('housing_listings')
-      .select('*')
+      .select('*, listing_comments(count)')
       .order('created_at', { ascending: false });
+    // A database that hasn't run the comments part of schema.sql yet can't embed
+    // listing_comments. Load the posts without counts rather than show nothing.
+    if (error) {
+      console.warn('Sanad: loading posts without comment counts — run schema.sql.', error);
+      ({ data, error } = await supabaseClient.from('housing_listings').select('*').order('created_at', { ascending: false }));
+    }
 
     if (error) {
       console.error('Error loading listings:', error);
@@ -1820,7 +1836,9 @@ async function fetchAndRenderListings(){
       video: l.video_url,
       media: l.media_url,
       // Rooms posted with several photos have them all here; older rows only have media_url.
-      mediaList: (Array.isArray(l.media_urls) && l.media_urls.length) ? l.media_urls : (l.media_url ? [l.media_url] : [])
+      mediaList: (Array.isArray(l.media_urls) && l.media_urls.length) ? l.media_urls : (l.media_url ? [l.media_url] : []),
+      // null when the database can't count comments yet: the comment button stays hidden.
+      commentCount: Array.isArray(l.listing_comments) ? ((l.listing_comments[0] && l.listing_comments[0].count) || 0) : null
     }));
 
     renderListings();
@@ -1838,6 +1856,7 @@ const heartIconSvg = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-10-9.1C.
 const bookmarkIconSvg = '<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21V3z"/></svg>';
 const chatIconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 01-8.5 8.5c-1.35 0-2.61-.34-3.7-.94L3 21l1.94-5.8A8.5 8.5 0 1121 11.5z"/></svg>';
 const bulbIconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a6 6 0 00-3.5 10.9c.5.4.8 1 .8 1.6V16h5.4v-1.5c0-.6.3-1.2.8-1.6A6 6 0 0012 2z"/></svg>';
+const commentIconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16a1 1 0 011 1V16a1 1 0 01-1 1h-9l-5 4v-4H4a1 1 0 01-1-1V6.5a1 1 0 011-1z"/><path d="M8 10h8M8 13.5h5"/></svg>';
 const trashIconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg>';
 const upvoteIconSvg ='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5l7 8H5l7-8z"/></svg>';
 const chevronIconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
@@ -1901,6 +1920,16 @@ function sortByReaderLang(items){
   return items.map((l,i)=>({l, i, r: rank(l)})).sort((a,b)=> a.r - b.r || a.i - b.i).map(x=> x.l);
 }
 
+/* The budget buttons are ranges ("500 – 800"), not ceilings: a 300 SAR bed
+   doesn't belong under "800 – 1,200". */
+const BUDGET_RANGES = { '500':[0,500], '800':[500,800], '1200':[800,1200] };
+function inBudget(rent, key){
+  const range = BUDGET_RANGES[key];
+  if(!range) return true;
+  const n = Number(rent);
+  return n > range[0] && n <= range[1];
+}
+
 function filterListings(){
   const f = state.filters;
   const pool = sortByReaderLang(listings.concat(forumFeedItems()));
@@ -1909,9 +1938,10 @@ function filterListings(){
     if(f.postType!=='all' && type!==f.postType) return false;
     if(type!=='housing') return true; // budget/city/gender/room-type only make sense for housing rows
     if(f.city!=='all' && l.city!==f.city) return false;
-    if(f.budget!=='all' && l.rent > parseInt(f.budget)) return false;
-    if(f.nat!=='all' && l.nat!==f.nat) return false;
-    if(f.gender!=='all' && l.gender!==f.gender) return false;
+    if(f.budget!=='all' && !inBudget(l.rent, f.budget)) return false;
+    // A room open to any nationality or gender suits everyone who filters for one.
+    if(f.nat!=='all' && l.nat!==f.nat && l.nat!=='Any') return false;
+    if(f.gender!=='all' && l.gender!==f.gender && l.gender!=='any') return false;
     if(f.roomType!=='all' && l.type!==f.roomType) return false;
     return true;
   });
@@ -1943,7 +1973,7 @@ function buildFeedCardHtml(l, i){
   const count = likeCount(l, liked);
   const hasProfile = !!l.posterUserId;
   const isMine = !!(appUser && l.posterUserId && l.posterUserId === appUser.id);
-  const avatarLetter = escapeHtml(String(isHousing ? l.city : (l.by || l.city || '?')).charAt(0).toUpperCase());
+  const avatarLetter = escapeHtml(String(l.by || l.city || '?').charAt(0).toUpperCase());
   const posterId = escapeHtml(l.posterUserId);
   const wa = waDigits(l.wa);
   const typeTagKey = postType==='inquiry' ? 'chipInquiries' : postType==='guide' ? 'chipGuides' : 'chipHousing';
@@ -1976,11 +2006,12 @@ function buildFeedCardHtml(l, i){
     ${mediaHtml}
     <div class="feed-scrim"></div>
     <div class="feed-heart-burst" data-heart-burst></div>
-    ${safeUrl(l.video) ? `<button class="feed-mute" data-mute-toggle="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9v6h4l5 4V5l-5 4H5z"/><path d="M17 9a3 3 0 010 6" stroke-opacity="0.4"/></svg></button>` : ''}
     <div class="feed-rail">
+      ${safeUrl(l.video) ? `<div class="feed-mute-wrap"><button class="feed-mute" data-mute-toggle="${i}" aria-label="${t('muteLabel')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9v6h4l5 4V5l-5 4H5z"/><path d="M17 9a3 3 0 010 6" stroke-opacity="0.4"/></svg></button></div>` : ''}
       <div><button class="lk ${liked?'active':''}" data-like="${key}" aria-pressed="${liked}" aria-label="${t('likeLabel')}">${heartIconSvg}</button><div class="lbl" data-like-count="${key}">${formatCount(count)}</div></div>
       ${wa ? `<div><button class="wa" data-wa="${wa}" aria-label="${t('contactWA')}">${waIconSvg}</button><div class="lbl">${t('contactWA')}</div></div>` : ''}
       ${isForumInquiry ? `<div><button class="ans" data-view-forum-post="${l.forumIndex}">${chatIconSvg}</button><div class="lbl">${t('viewAndAnswer')}</div></div>` : ''}
+      ${!isForumInquiry && l.commentCount != null ? `<div><button class="cm" data-comments="${key}" aria-label="${t('commentsTitle')}">${commentIconSvg}</button><div class="lbl" data-comment-count="${key}">${formatCount(l.commentCount)}</div></div>` : ''}
       <div><button class="sv ${saved?'active':''}" data-save="${key}" aria-pressed="${saved}" aria-label="${t('saveLabel')}">${bookmarkIconSvg}</button><div class="lbl">${t('saveLabel')}</div></div>
       <div><button class="sh" data-share-listing-id="${key}" aria-label="${t('shareLabel')}">${shareIconSvg}</button><div class="lbl">${t('shareLabel')}</div></div>
       ${isMine ? `<div><button class="del" data-delete-post="${key}" data-delete-kind="${isForumInquiry ? 'forum' : 'listing'}" aria-label="${t('deleteLabel')}">${trashIconSvg}</button><div class="lbl">${t('deleteLabel')}</div></div>` : ''}
@@ -2050,6 +2081,9 @@ function bindFeedCardEvents(wrap, filtered){
       const vid = card.querySelector('video');
       if(vid){ vid.muted = !vid.muted; }
     });
+  });
+  wrap.querySelectorAll('[data-comments]').forEach(btn=>{
+    btn.addEventListener('click', ()=> openComments(btn.getAttribute('data-comments')));
   });
   wrap.querySelectorAll('[data-share-listing-id]').forEach(btn=>{
     btn.addEventListener('click', ()=> openListingSharePanel(btn.getAttribute('data-share-listing-id')));
@@ -2437,6 +2471,136 @@ async function voteOnReply(replyId){
     }
   });
 }
+
+/* ============================= Comments on feed posts ============================= */
+/* Rooms, tips and videos can be commented on (Community questions have answers
+   instead). Comments load when the sheet opens, so the feed only carries counts.
+   Writes go through create_listing_comment / delete_listing_comment, which check
+   the session token on the server (schema.sql §16). */
+let commentsListingId = null;
+let commentsRows = [];
+
+function setCommentsOpen(open){
+  const sheet = document.getElementById('commentsSheet');
+  sheet.classList.toggle('open', open);
+  sheet.setAttribute('aria-hidden', String(!open));
+  if(!open) commentsListingId = null;
+}
+
+async function openComments(listingId){
+  commentsListingId = listingId;
+  commentsRows = [];
+  document.getElementById('commentInput').value = '';
+  renderComments(null);
+  setCommentsOpen(true);
+  await loadComments(listingId);
+}
+
+async function loadComments(listingId){
+  if(!SUPABASE_CONFIGURED){ renderComments(commentsRows); return; }
+  try{
+    const { data, error } = await supabaseClient.from('listing_comments')
+      .select('id, body, created_at, user_id, app_users(name)')
+      .eq('listing_id', listingId)
+      .order('created_at', { ascending: true });
+    if(listingId !== commentsListingId) return; // the sheet moved on to another post
+    if(error){ console.error('Error loading comments:', error); renderComments(null, t('commentsLoadFailed')); return; }
+    commentsRows = data || [];
+    renderComments(commentsRows);
+    setCommentCount(listingId, commentsRows.length);
+  } catch(err){
+    console.error('Could not reach Supabase for comments:', err);
+    renderComments(null, t('commentsLoadFailed'));
+  }
+}
+
+function renderComments(rows, message){
+  const list = document.getElementById('commentsList');
+  const listing = listings.find(l=> l.id === commentsListingId);
+  const ownsPost = !!(appUser && listing && listing.posterUserId === appUser.id);
+  if(message){ list.innerHTML = `<p class="hint">${escapeHtml(message)}</p>`; }
+  else if(!rows){ list.innerHTML = '<div class="comments-loading" aria-hidden="true"></div>'; }
+  else if(!rows.length){ list.innerHTML = `<p class="hint">${t('noCommentsYet')}</p>`; }
+  else{
+    list.innerHTML = rows.map(c=>{
+      const name = (c.app_users && c.app_users.name) || t('memberFallback');
+      const canDelete = !!(appUser && (c.user_id === appUser.id || ownsPost));
+      return `<div class="comment">
+        <span class="comment-avatar" aria-hidden="true">${escapeHtml(String(name).charAt(0).toUpperCase())}</span>
+        <div class="comment-body">
+          <button class="comment-by" dir="auto" data-view-profile="${escapeHtml(c.user_id)}">${escapeHtml(name)}</button>
+          <p dir="auto">${escapeHtml(c.body)}</p>
+        </div>
+        ${canDelete ? `<button class="reply-delete" data-delete-comment="${escapeHtml(c.id)}" aria-label="${t('deleteLabel')}">${trashIconSvg}</button>` : ''}
+      </div>`;
+    }).join('');
+    list.querySelectorAll('[data-view-profile]').forEach(btn=> btn.addEventListener('click', ()=>{
+      setCommentsOpen(false);
+      showPublicProfile(btn.getAttribute('data-view-profile'));
+    }));
+    list.querySelectorAll('[data-delete-comment]').forEach(btn=> btn.addEventListener('click', ()=> deleteComment(btn.getAttribute('data-delete-comment'))));
+  }
+  document.getElementById('commentsCompose').hidden = !appUser;
+  document.getElementById('commentsSignin').hidden = !!appUser;
+  document.getElementById('commentsError').hidden = true;
+}
+
+function setCommentCount(listingId, n){
+  const listing = listings.find(l=> l.id === listingId);
+  if(listing) listing.commentCount = n;
+  document.querySelectorAll('[data-comment-count="'+CSS.escape(listingId)+'"]').forEach(el=>{ el.textContent = formatCount(n); });
+}
+
+function submitComment(){
+  const input = document.getElementById('commentInput');
+  const body = input.value.trim();
+  if(!body || !commentsListingId) return;
+  const listingId = commentsListingId;
+  requireSignIn(async ()=>{
+    const btn = document.getElementById('btnSendComment');
+    if(btn.disabled) return;
+    btn.disabled = true;
+    try{
+      if(!SUPABASE_CONFIGURED){
+        commentsRows.push({ id:'local-'+Date.now(), body, user_id: appUser.id, app_users:{ name: appUser.name } });
+      } else {
+        const { error } = await supabaseClient.rpc('create_listing_comment', { p_session_token: appUser.sessionToken, p_listing_id: listingId, p_body: body });
+        if(error){
+          console.error('Error posting comment:', error);
+          const err = document.getElementById('commentsError');
+          err.textContent = t('commentFailed'); err.hidden = false;
+          return;
+        }
+      }
+      input.value = '';
+      if(SUPABASE_CONFIGURED) await loadComments(listingId);
+      else { renderComments(commentsRows); setCommentCount(listingId, commentsRows.length); }
+    } catch(err){
+      console.error('Could not reach Supabase to post a comment:', err);
+      const el = document.getElementById('commentsError');
+      el.textContent = t('commentFailed'); el.hidden = false;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}
+
+function deleteComment(commentId){
+  const listingId = commentsListingId;
+  requireSignIn(async ()=>{
+    const ok = await runOwnDelete('delete_listing_comment', { p_comment_id: commentId }, ()=>{
+      commentsRows = commentsRows.filter(c=> c.id !== commentId);
+    });
+    if(!ok) return;
+    if(SUPABASE_CONFIGURED) await loadComments(listingId);
+    else { renderComments(commentsRows); setCommentCount(listingId, commentsRows.length); }
+  });
+}
+
+document.querySelectorAll('[data-close-comments]').forEach(el=> el.addEventListener('click', ()=> setCommentsOpen(false)));
+document.getElementById('btnSendComment').addEventListener('click', submitComment);
+document.getElementById('commentInput').addEventListener('keydown', e=>{ if(e.key==='Enter') submitComment(); });
+document.getElementById('commentsSignin').addEventListener('click', ()=> requireSignIn(()=>{ if(commentsListingId) renderComments(commentsRows); }));
 
 /* ============================= Deleting your own posts ============================= */
 /* The Delete buttons only render on the signed-in user's own content; the
@@ -3770,6 +3934,7 @@ document.getElementById('btnResetFilters').addEventListener('click', resetFilter
 document.addEventListener('keydown', e=>{
   if(e.key !== 'Escape') return;
   closeFilters();
+  setCommentsOpen(false);
   setQuickComposerOpen(false);
 });
 document.getElementById('btnOpenBuddy').addEventListener('click', ()=>{
@@ -3787,6 +3952,9 @@ document.getElementById('filterSheet').addEventListener('click', e=>{
   const group = groupEl.getAttribute('data-filter-group');
   state.filters[group] = btn.getAttribute('data-filter-value');
   groupEl.querySelectorAll('[data-filter-value]').forEach(b=> b.classList.toggle('active', b===btn));
+  // Every filter in the sheet is about rooms. Picking one while "All", "Inquiries"
+  // or "Tips" is showing used to change nothing visible, so show Housing instead.
+  if(state.filters[group] !== 'all' && state.filters.postType !== 'housing') setPostedTypeChip('housing');
   renderListings();
 });
 
