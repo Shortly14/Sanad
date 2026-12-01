@@ -2008,6 +2008,7 @@ function buildFeedCardHtml(l, i){
     <div class="feed-heart-burst" data-heart-burst></div>
     <div class="feed-rail">
       ${safeUrl(l.video) ? `<div class="feed-mute-wrap"><button class="feed-mute" data-mute-toggle="${i}" aria-label="${t('muteLabel')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9v6h4l5 4V5l-5 4H5z"/><path d="M17 9a3 3 0 010 6" stroke-opacity="0.4"/></svg></button></div>` : ''}
+      <div class="feed-avatar-wrap"><button class="pf" ${hasProfile ? `data-view-profile="${posterId}"` : 'disabled'} aria-label="${escapeHtml(l.by)}">${avatarLetter}</button></div>
       <div><button class="lk ${liked?'active':''}" data-like="${key}" aria-pressed="${liked}" aria-label="${t('likeLabel')}">${heartIconSvg}</button><div class="lbl" data-like-count="${key}">${formatCount(count)}</div></div>
       ${wa ? `<div><button class="wa" data-wa="${wa}" aria-label="${t('contactWA')}">${waIconSvg}</button><div class="lbl">${t('contactWA')}</div></div>` : ''}
       ${isForumInquiry ? `<div><button class="ans" data-view-forum-post="${l.forumIndex}">${chatIconSvg}</button><div class="lbl">${t('viewAndAnswer')}</div></div>` : ''}
@@ -2025,7 +2026,6 @@ function buildFeedCardHtml(l, i){
       </div>` : ''}
       <div class="feed-handle">
         <button class="feed-handle-link" ${hasProfile ? `data-view-profile="${posterId}"` : 'disabled'}>
-          <span class="feed-avatar-sm">${avatarLetter}</span>
           <span class="handle-name">${isHousing ? '' : t('postedBy') + ' '}${escapeHtml(l.by)}</span>
         </button>
         ${isHousing
