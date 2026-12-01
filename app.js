@@ -1747,6 +1747,17 @@ const NAT_LABELS = {
   bn:["যেকোনো জাতীয়তা","ভারতীয়","পাকিস্তানি","ফিলিপিনো","আরব","বাংলাদেশি"]
 };
 
+// Rooms store the English city / nationality key; show it in the reader's language.
+// A value the lists don't know (an older row, or "Other" typed by hand) is shown as stored.
+function cityLabel(city){
+  const i = CITY_KEYS.indexOf(city);
+  return i < 0 ? city : (CITY_LABELS[state.lang] || CITY_LABELS.en)[i];
+}
+function natLabel(nat){
+  const i = NAT_KEYS.indexOf(nat);
+  return i < 0 ? nat : (NAT_LABELS[state.lang] || NAT_LABELS.en)[i];
+}
+
 /* ---- Housing render ---- */
 function populateFilterOptions(){
   const cityRow = document.getElementById('filterCityRow');
@@ -1856,9 +1867,43 @@ function forumFeedItems(){
   }));
 }
 
+/* Guesses which of the app's languages a post is written in, from the letters in its text.
+   Arabic and Urdu share a script, so letters only Urdu uses (ٹ ڈ ڑ ں ھ ہ ی ک گ ے) tell them
+   apart. Returns null when there are no letters to go by (an empty or "—" description). */
+const URDU_ONLY_LETTERS = /[\u0679\u0688\u0691\u06BA\u06BE\u06C1\u06C3\u06CC\u06A9\u06AF\u06D2\u06D3]/g;
+function detectTextLang(text){
+  const s = String(text || '');
+  const counts = {
+    arabicScript: (s.match(/[\u0600-\u06FF]/g) || []).length,
+    hi: (s.match(/[\u0900-\u097F]/g) || []).length,
+    bn: (s.match(/[\u0980-\u09FF]/g) || []).length,
+    en: (s.match(/[A-Za-z]/g) || []).length,
+  };
+  const [top, n] = Object.entries(counts).sort((a,b)=> b[1]-a[1])[0];
+  if(!n) return null;
+  if(top !== 'arabicScript') return top;
+  const urdu = (s.match(URDU_ONLY_LETTERS) || []).length;
+  return urdu >= Math.max(1, n * 0.03) ? 'ur' : 'ar';
+}
+function postLang(l){
+  return detectTextLang(l.desc) || detectTextLang(l.by);
+}
+/* Feed order: posts in the language the visitor reads the site in come first, then English,
+   then the rest. Inside each group the order stays as it was (newest first). Posts with no
+   text to judge sit with English, since anyone can look at a room photo. */
+function sortByReaderLang(items){
+  const rank = l => {
+    const lang = postLang(l);
+    if(lang === state.lang) return 0;
+    if(lang === 'en' || lang === null) return 1;
+    return 2;
+  };
+  return items.map((l,i)=>({l, i, r: rank(l)})).sort((a,b)=> a.r - b.r || a.i - b.i).map(x=> x.l);
+}
+
 function filterListings(){
   const f = state.filters;
-  const pool = listings.concat(forumFeedItems());
+  const pool = sortByReaderLang(listings.concat(forumFeedItems()));
   return pool.filter(l=>{
     const type = l.postType || 'housing';
     if(f.postType!=='all' && type!==f.postType) return false;
@@ -1923,7 +1968,7 @@ function buildFeedCardHtml(l, i){
   // Only tags that say something: "any gender" and "any nationality" are left out.
   const roomTags = isHousing ? [
     (l.gender && l.gender !== 'any') ? t(genderLabelKey[l.gender] || l.gender) : null,
-    (l.nat && l.nat !== 'Any') ? l.nat : null,
+    (l.nat && l.nat !== 'Any') ? natLabel(l.nat) : null,
     l.bills ? t('billsIncluded') : t('billsShared')
   ].filter(Boolean) : [];
   return `
@@ -1944,7 +1989,7 @@ function buildFeedCardHtml(l, i){
       ${dotsHtml}
       ${isHousing ? `
       <div class="feed-title-row">
-        <h3>${escapeHtml(t(roomTypeLabelKey[l.type] || l.type))} · ${escapeHtml(l.city)}</h3>
+        <h3>${escapeHtml(t(roomTypeLabelKey[l.type] || l.type))} · ${escapeHtml(cityLabel(l.city))}</h3>
         <span class="feed-price-pill">${escapeHtml(l.rent)} ${t('sarLabel')}${t('perMonth')}</span>
       </div>` : ''}
       <div class="feed-handle">
@@ -2823,7 +2868,7 @@ function profileGridTile(l){
     <div class="pf-tile-scrim"></div>
     <div class="pf-tile-info">
       ${isHousing
-        ? `<strong>${escapeHtml(l.rent)} ${t('sarLabel')}</strong><span>${escapeHtml(l.city)}</span>`
+        ? `<strong>${escapeHtml(l.rent)} ${t('sarLabel')}</strong><span>${escapeHtml(cityLabel(l.city))}</span>`
         : `<span class="pf-tile-snippet">${escapeHtml(String(l.desc||'').slice(0,60))}</span>`}
     </div>
   </div>`;
