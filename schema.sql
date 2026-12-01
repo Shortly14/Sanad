@@ -339,7 +339,8 @@ grant execute on function vote_on_reply(text, uuid) to anon, authenticated;
 create or replace view leaderboard_components as
 select
   fr.poster_user_id as user_id,
-  count(fr.id) filter (where fr.created_at >= date_trunc('month', now())) as reply_count_month,
+  -- distinct: the votes join repeats a reply once per vote it got.
+  count(distinct fr.id) filter (where fr.created_at >= date_trunc('month', now())) as reply_count_month,
   count(v.id)  filter (where v.created_at  >= date_trunc('month', now())) as vote_count_month
 from forum_replies fr
 left join forum_reply_votes v on v.reply_id = fr.id

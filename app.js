@@ -1747,6 +1747,17 @@ const NAT_LABELS = {
   bn:["যেকোনো জাতীয়তা","ভারতীয়","পাকিস্তানি","ফিলিপিনো","আরব","বাংলাদেশি"]
 };
 
+// Rooms store the English city / nationality key; show it in the reader's language.
+// A value the lists don't know (an older row, or "Other" typed by hand) is shown as stored.
+function cityLabel(city){
+  const i = CITY_KEYS.indexOf(city);
+  return i < 0 ? city : (CITY_LABELS[state.lang] || CITY_LABELS.en)[i];
+}
+function natLabel(nat){
+  const i = NAT_KEYS.indexOf(nat);
+  return i < 0 ? nat : (NAT_LABELS[state.lang] || NAT_LABELS.en)[i];
+}
+
 /* ---- Housing render ---- */
 function populateFilterOptions(){
   const cityRow = document.getElementById('filterCityRow');
@@ -1923,7 +1934,7 @@ function buildFeedCardHtml(l, i){
   // Only tags that say something: "any gender" and "any nationality" are left out.
   const roomTags = isHousing ? [
     (l.gender && l.gender !== 'any') ? t(genderLabelKey[l.gender] || l.gender) : null,
-    (l.nat && l.nat !== 'Any') ? l.nat : null,
+    (l.nat && l.nat !== 'Any') ? natLabel(l.nat) : null,
     l.bills ? t('billsIncluded') : t('billsShared')
   ].filter(Boolean) : [];
   return `
@@ -1944,7 +1955,7 @@ function buildFeedCardHtml(l, i){
       ${dotsHtml}
       ${isHousing ? `
       <div class="feed-title-row">
-        <h3>${escapeHtml(t(roomTypeLabelKey[l.type] || l.type))} · ${escapeHtml(l.city)}</h3>
+        <h3>${escapeHtml(t(roomTypeLabelKey[l.type] || l.type))} · ${escapeHtml(cityLabel(l.city))}</h3>
         <span class="feed-price-pill">${escapeHtml(l.rent)} ${t('sarLabel')}${t('perMonth')}</span>
       </div>` : ''}
       <div class="feed-handle">
@@ -2823,7 +2834,7 @@ function profileGridTile(l){
     <div class="pf-tile-scrim"></div>
     <div class="pf-tile-info">
       ${isHousing
-        ? `<strong>${escapeHtml(l.rent)} ${t('sarLabel')}</strong><span>${escapeHtml(l.city)}</span>`
+        ? `<strong>${escapeHtml(l.rent)} ${t('sarLabel')}</strong><span>${escapeHtml(cityLabel(l.city))}</span>`
         : `<span class="pf-tile-snippet">${escapeHtml(String(l.desc||'').slice(0,60))}</span>`}
     </div>
   </div>`;
