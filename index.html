@@ -75,6 +75,25 @@
     </div>
   </header>
 
+  <!-- Comments on a feed post (rooms, tips, videos). Same bottom-sheet look as the filters. -->
+  <div class="filter-sheet comments-sheet" id="commentsSheet" aria-hidden="true">
+    <div class="filter-scrim" data-close-comments></div>
+    <div class="filter-bar comments-bar" role="dialog" aria-modal="true" aria-labelledby="commentsTitle">
+      <div class="filter-sheet-head">
+        <span class="sheet-grabber" aria-hidden="true"></span>
+        <h3 id="commentsTitle" data-i18n="commentsTitle">Comments</h3>
+        <button class="filter-reset" data-close-comments type="button" data-i18n="closeLabel">Close</button>
+      </div>
+      <div class="comments-list" id="commentsList"></div>
+      <p class="comments-error" id="commentsError" role="alert" hidden></p>
+      <div class="comments-compose" id="commentsCompose" hidden>
+        <input type="text" id="commentInput" maxlength="1000" autocomplete="off" data-i18n-ph="commentPh" placeholder="Write a comment...">
+        <button id="btnSendComment" type="button" data-i18n="commentSend">Send</button>
+      </div>
+      <button class="comments-signin" id="commentsSignin" type="button" data-i18n="commentSignInHint">Sign in to comment.</button>
+    </div>
+  </div>
+
   <nav class="tabbar">
     <button data-tab="housing" class="active">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.5l6 3.5-6 3.5v-7z"/></svg>
@@ -151,10 +170,12 @@
           <p class="filter-group-label" data-i18n="lblNatShort">Nationality</p>
           <div class="filter-chip-row" data-filter-group="nat" id="filterNatRow"></div>
 
-          <button class="btn-primary filter-apply" id="btnApplyFilters" data-close-filters>
-            <span data-i18n="filtersShow">Show results</span>
-            <span class="filter-count" id="filterCount"></span>
-          </button>
+          <div class="filter-apply-bar">
+            <button class="btn-primary filter-apply" id="btnApplyFilters" data-close-filters>
+              <span data-i18n="filtersShow">Show results</span>
+              <span class="filter-count" id="filterCount"></span>
+            </button>
+          </div>
         </div>
       </div>
 

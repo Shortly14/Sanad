@@ -5,7 +5,7 @@
 begin;
 do $$
 declare
-  wanted text[] := array['forum_reply_votes','forum_replies','forum_posts','housing_listings','buddies',
+  wanted text[] := array['listing_comments','forum_reply_votes','forum_replies','forum_posts','housing_listings','buddies',
     'share_clicks','share_links','app_sessions','otp_codes','otp_requests',
     'login_attempts','rate_limit_events','upload_tickets','app_users'];
   present text;

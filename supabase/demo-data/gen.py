@@ -164,8 +164,57 @@ B = [
  ('abufahad',['Housing'],'مؤجر في الرياض. أساعد في عقود إيجار وأجاوب على أسئلة السكن.',160),
 ]
 
+# ---------- room videos ----------
+# Short walkthrough clips made from drawn frames (see make-videos.sh). Each belongs
+# to a demo account like every other post.
+# (key, city, rent, type, gender, nat, bills, desc, poster, hours_ago, frames)
+V = [
+ ('v01','Riyadh',800,'shared','male','Any',True,
+  'Video tour: shared room in Al Malaz, 2 beds, big window, AC and a full kitchen. One bed free from next week.',
+  'ramesh', 2, [('shared','mint'),('kitchen','kitw'),('shared','sand')]),
+ ('v02','Jeddah',1200,'private','female','Any',False,
+  'فيديو للغرفة: غرفة خاصة للنساء في حي الصفا، مؤثثة بالكامل مع مكتب ودولاب. قريبة من المستشفى والسوبرماركت.',
+  'priya', 12, [('private','rose'),('private','warm'),('kitchen','kitw')]),
+ ('v03','Dammam/Khobar',450,'bed','male','Pakistani',True,
+  'ویڈیو دیکھیں: دمام میں بیڈ اسپیس، کمرے میں چار لوگ۔ اے سی، وائی فائی اور کچن سب شامل۔',
+  'sajid', 36, [('bunk','warm'),('bunk','cool'),('kitchen','kitg')]),
+ ('v04','Makkah',650,'shared','male','Bangladeshi',True,
+  'ভিডিও: মক্কার আজিজিয়ায় শেয়ার রুম, দুইজনের জন্য। এসি, ফ্রিজ আর রান্নাঘর আছে। বিল ভাড়ার মধ্যে।',
+  'rakib', 64, [('shared','grey'),('kitchen','kitg')]),
+]
+
+# ---------- comments on rooms, videos and tips ----------
+# (post key, commenter, text, minutes_ago)
+C = [
+ ('r01','rakib','ভাই, রুমে কতজন থাকে? আমি আগামী মাসে আসছি।',50),
+ ('r01','anwar','একটা রুমে ৬ জন, সবাই কাজ করে। হোয়াটসঅ্যাপে মেসেজ দিন।',40),
+ ('r02','yasir','الغرفة شكلها نظيفة، هل فيه موقف سيارة؟',300),
+ ('r02','abufahad','إيه فيه موقف داخل العمارة.',280),
+ ('r03','arjun','क्या खाना बनाने की जगह अलग है?',600),
+ ('r04','priya','Is the building close to the bus stop?',1100),
+ ('r04','maria','Yes, about 5 minutes walking.',1050),
+ ('r05','faisal','کرایہ تھوڑا کم ہو سکتا ہے؟',1900),
+ ('r06','ramesh','Is the bus to the industrial city free or paid by the worker?',2500),
+ ('r10','sunil','Nice place, close to the metro.',7000),
+ ('v01','joel','Great video, now I can see the room before visiting.',60),
+ ('v01','arjun','Is the free bed the one by the window?',45),
+ ('v01','ramesh','Yes, the one by the window.',30),
+ ('v02','maria','Beautiful room! Is it for working women only?',500),
+ ('v02','priya','نعم، للنساء العاملات فقط.',480),
+ ('v03','bilal','بھائی کیا ابھی جگہ خالی ہے؟',1500),
+ ('v03','sajid','جی ہاں، ایک بیڈ خالی ہے۔',1400),
+ ('v04','anwar','ভিডিওটা খুব কাজের, ধন্যবাদ ভাই।',3000),
+ ('g01','ahmed','معلومة مهمة، شكرًا.',300),
+ ('g02','maria','I checked my contract on Qiwa after reading this. Thank you!',700),
+ ('g03','bilal','بالکل صحیح، میں نے بھی اپنا پاسپورٹ واپس لیا۔',1500),
+ ('g04','arjun','बहुत ज़रूरी जानकारी, धन्यवाद।',3500),
+ ('g05','rakib','ঠিক বলেছেন, ব্যাংক অ্যাপই নিরাপদ।',4700),
+ ('g06','joel','Good to know, I didn\'t know about the 5 years rule.',6500),
+]
+
 # ---------- photo naming ----------
 listing_photos = {}
+video_frames = []
 for key, *_rest, phs in H:
     names = []
     for n,(kind,p) in enumerate(phs):
@@ -183,6 +232,11 @@ w("-- Answer and vote times are 'just now' because the Top Helpers board only co
 w("begin;")
 for k, name, otw in users:
     w(f"insert into app_users (id, created_at, username, name, open_to_work, employer_contact_whatsapp) values ({q(U[k])}, now() - interval '30 days', {q('demo_'+k)}, {q(name)}, {q(otw)}, {":'demo_wa'" if otw else 'null'});")
+for key, *_rest, frames in V:
+    for n,(kind,p) in enumerate(frames):
+        extra = {} if kind == 'kitchen' else {"win": random.choice([560,600,640]), "acx": random.choice([80,120,180])}
+        ph(f'frame-{key}-{n+1}', kind, p, **extra)
+    video_frames.append({"video": f'demo-{key}.mp4', "frames": [f'frame-{key}-{n+1}.jpg' for n in range(len(frames))]})
 for key, city, rent, rt, gender, nat, bills, desc, poster, hrs, _ in H:
     pics = listing_photos[key]
     urls = [IMG+p for p in pics]
@@ -201,7 +255,15 @@ for key, cat, question, poster, hrs, votes, replies in F:
             w(f"insert into forum_reply_votes (reply_id, user_id, created_at) values ({q(rid)}, {q(U[v])}, now());")
 for k, areas, bio, hrs in B:
     w(f"insert into buddies (id, created_at, user_id, help_areas, bio, whatsapp) values ({q(uid('b-'+k))}, now() - interval '{hrs} hours', {q(U[k])}, {arr(areas)}, {q(bio)}, :'demo_wa');")
+VID = "https://api.thesannad.com/storage/v1/object/public/listing-videos/"
+for key, city, rent, rt, gender, nat, bills, desc, poster, hrs, _ in V:
+    w(f"insert into housing_listings (id, created_at, post_type, city, rent, room_type, gender_pref, nationality_pref, bills_included, description, whatsapp, video_url, poster_role, poster_user_id) values ({q(uid('l-'+key))}, now() - interval '{hrs} hours', 'housing', {q(city)}, {rent}, {q(rt)}, {q(gender)}, {q(nat)}, {q(bills)}, {q(desc)}, :'demo_wa', {q(VID+'demo-'+key+'.mp4')}, {q(names[poster])}, {q(U[poster])});")
+post_ids = {k: uid('l-'+k) for k,*_ in H+V}
+post_ids.update({k: uid('g-'+k) for k,*_ in G})
+for n,(key, who, text, mins) in enumerate(C):
+    w(f"insert into listing_comments (id, created_at, listing_id, user_id, body) values ({q(uid(f'c-{n}'))}, now() - interval '{mins} minutes', {q(post_ids[key])}, {q(U[who])}, {q(text)});")
 w("commit;")
 open(sys.argv[1]+'/demo-seed.sql','w').write('\n'.join(out)+'\n')
 json.dump(photos, open(sys.argv[1]+'/photos.json','w'))
-print(len(users),'users',len(H),'rooms',len(G),'tips',len(F),'questions',sum(len(f[6]) for f in F),'answers',len(B),'buddies',len(photos),'photos')
+json.dump(video_frames, open(sys.argv[1]+'/videos.json','w'))
+print(len(users),'users',len(H),'rooms',len(G),'tips',len(F),'questions',sum(len(f[6]) for f in F),'answers',len(B),'buddies',len([p for p in photos if not p['name'].startswith('frame-')]),'photos',len(V),'videos',len(C),'comments')
